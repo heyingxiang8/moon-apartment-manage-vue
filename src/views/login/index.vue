@@ -22,7 +22,7 @@
           <div class="form-header">
             <div class="title">hello !</div>
             <div class="title-tips">
-              欢迎来到{{ getEnvByName('VITE_APP_TITLE') }}！
+              欢迎来到{{ getEnvByName('VITE_APP_TITLE') }}！11111
             </div>
           </div>
           <el-form-item prop="username">
@@ -149,16 +149,20 @@ const getCaptcha = async () => {
   }
 }
 const submitForm = (formEl: FormInstance | undefined) => {
+  console.log('==> formEl: ' + formEl)
   if (!formEl) return
   formEl.validate(async (valid) => {
     if (!valid) return
     try {
       loading.value = true
       const { data } = await login(ruleForm)
+      console.log('==> data: ' + data)
       userStore.setToken(data)
+      console.log('==> route.query.redirect: ' + route.query.redirect)
       router.replace((route.query.redirect as string) || HOME_URL)
 
       const userInfo = await getUserInfo()
+      console.log('==> userInfo: ' + userInfo)
       userStore.setUserInfo(userInfo.data)
 
       ElNotification({

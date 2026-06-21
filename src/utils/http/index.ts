@@ -49,6 +49,7 @@ service.interceptors.request.use(
  */
 service.interceptors.response.use(
   (response: AxiosResponse) => {
+    console.log(response)
     const { data } = response
     // * 登陆失效
     if (ResultEnum.EXPIRE.includes(data.code)) {

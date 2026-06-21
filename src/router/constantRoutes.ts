@@ -28,9 +28,9 @@ export const staticRoutes: RouteRecordRaw[] = [
     path: LOGIN_URL,
     name: 'login',
     meta: {
-      isHide: true,
+      isHide: true, // 隐藏，不在侧边栏显示
     },
-    component: () => import('@/views/login/index.vue'),
+    component: () => import('@/views/login/index.vue'), //懒加载登录组件
   },
   {
     path: '/404',
@@ -51,6 +51,7 @@ export const staticRoutes: RouteRecordRaw[] = [
       isHide: false,
     },
     children: [
+      // 这里的 children 表示嵌套路由，都显示在 Layout 的内部
       {
         path: '/index',
         name: 'Index',
@@ -206,7 +207,7 @@ export const staticRoutes: RouteRecordRaw[] = [
     ],
   },
   {
-    path: '/:catchAll(.*)',
+    path: '/:catchAll(.*)', // 这是路由的最后防线。如果用户输入的 URL 不匹配上述任何规则，都会被重定向到 404 页面。
     meta: {
       isHide: true,
     },

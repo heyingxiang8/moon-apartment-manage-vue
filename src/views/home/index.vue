@@ -4,6 +4,7 @@
       <div class="page-header">
         <el-avatar :size="60" :src="userInfo.avatarUrl || logoPng" />
         <div class="page-header-tip">
+          <h2>首页index 111</h2>
           <p class="page-header-tip-title">
             {{ timeFix() }}{{ userInfo?.name }}，{{ welcome() }}
           </p>
